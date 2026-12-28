@@ -1,0 +1,95 @@
+# Physics tests up to and including this point of the 13-point order run against the real simulation code.
+# Later ones are reported as waiting, never as passed. Raise it only when a point's code is delivered.
+built_through_point = 10
+
+# Every check, what it must print, and why the limit is what it is.
+# A [[check.fault]] is a deliberate mistake. The checker fails if the mistake goes unnoticed.
+
+[[check]]
+id = "toolchain.mfem_version"
+proves = "The solver library is the exact version the plan names"
+command = ["{build}/check_toolchain", "version"]
+expect.mfem_version = { equals = "4.10.1", why = "Version named in the approved plan" }
+expect.mfem_commit = { equals = "4cd8e52a89d91f0c869521fe97d214309cd181c1", why = "Commit named in the approved plan (4cd8e52)" }
+
+[[check]]
+id = "toolchain.field_solve"
+proves = "MFEM and the direct solver give the known answer to a field problem"
+command = ["{build}/check_toolchain", "field"]
+expect.order1_convergence_rate = { min = 1.9, max = 2.1, why = "Theory: error falls by 2^2 when the mesh is halved" }
+expect.order2_convergence_rate = { min = 2.9, max = 3.1, why = "Theory: error falls by 2^3 when the mesh is halved" }
+expect.order1_relative_residual = { max = 1e-12, why = "A direct solver should reach round-off" }
+expect.order2_relative_residual = { max = 1e-12, why = "A direct solver should reach round-off" }
+expect.order2_l2_error = { max = 1e-4, why = "My pick: far below the 1 % accuracy the motor needs" }
+
+[[check.fault]]
+args = ["source_1_percent_high"]
+must_fail = ["order2_l2_error"]
+
+[[check]]
+id = "toolchain.mesh_import"
+proves = "Curved Gmsh shapes and region names reach MFEM intact"
+command = ["{python}", "checks/toolchain/mesh_import.py", "{build}/check_toolchain"]
+expect.gmsh_version = { equals = "5.0.0", why = "Version pinned in versions.env" }
+expect.magnet_area_relative_error = { max = 1e-4, why = "My pick: 100 times tighter than the motor needs" }
+expect.air_area_relative_error = { max = 1e-4, why = "My pick: 100 times tighter than the motor needs" }
+
+[[check.fault]]
+args = ["magnet_1_percent_large"]
+must_fail = ["magnet_area_relative_error", "air_area_relative_error"]
+
+[[check.fault]]
+args = ["regions_swapped"]
+must_fail = ["magnet_area_relative_error", "air_area_relative_error"]
+
+[[check]]
+id = "harness.notices_misbehaviour"
+proves = "The checker itself fails a wrong, missing, extra, broken, crashed or stuck result"
+command = ["{python}", "checks/harness/stub.py"]
+timeout_s = 3
+expect.answer = { equals = 42, why = "Fixed by the stub" }
+
+[[check.fault]]
+args = ["wrong"]
+must_fail = ["answer"]
+
+[[check.fault]]
+args = ["nan"]
+must_fail = ["answer"]
+
+[[check.fault]]
+args = ["silent"]
+must_fail = ["answer"]
+
+[[check.fault]]
+args = ["unjudged"]
+must_fail = ["surprise"]
+
+[[check.fault]]
+args = ["crash"]
+must_fail = ["exit"]
+
+[[check.fault]]
+args = ["hang"]
+must_fail = ["exit"]
+
+[[check]]
+id = "suite.rejects_weak_tests"
+proves = "A physics test that could not notice a mistake is rejected"
+command = ["{python}", "-m", "checks.suite.weak_tests"]
+expect.weak_tests_missed = { equals = 0, why = "Six weak tests are supplied and all must be rejected" }
+expect.sound_test_rejected = { equals = 0, why = "The sound one must be kept" }
+
+[[check.fault]]
+args = ["one_weak_test_made_sound"]
+must_fail = ["weak_tests_missed"]
+
+[[check]]
+id = "suite.right_answers_pass"
+proves = "Every physics test accepts the right answers through the real question-and-answer path"
+command = ["{python}", "-m", "checks.suite.right_answers_pass"]
+expect.right_answers_rejected = { equals = 0, why = "Added after a trial run showed that four mesh tests rejected right answers" }
+
+[[check.fault]]
+args = ["answers_10_percent_high"]
+must_fail = ["right_answers_rejected"]

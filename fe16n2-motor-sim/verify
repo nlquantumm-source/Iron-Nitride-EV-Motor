@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Builds the code, runs every check and prints pass or fail. Exit code 0 means everything passed."""
+import math
+import os
+import subprocess
+import sys
+import time
+import tomllib
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+TOOLS = Path(os.environ.get("FE16N2_TOOLS", "/opt/fe16n2"))
+BUILD = Path(os.environ.get("FE16N2_BUILD", TOOLS / "sim-build"))
+PYTHON = TOOLS / "venv/bin/python"
+WORKERS = os.cpu_count() or 2
+
+if Path(sys.prefix) != TOOLS / "venv":
+    if not PYTHON.exists():
+        sys.exit("Run ./setup.sh first")
+    os.execv(PYTHON, [PYTHON, __file__, *sys.argv[1:]])
+
+sys.path.insert(0, str(ROOT))
+from tests import all_tests  # noqa: E402
+from tests.run import ask  # noqa: E402
+
+
+def build():
+    configure = ["cmake", "-G", "Ninja", "-S", ROOT, "-B", BUILD,
+                 "-DCMAKE_BUILD_TYPE=Release", f"-DCMAKE_PREFIX_PATH={TOOLS / 'mfem'}"]
+    for command in (configure, ["ninja", "-C", BUILD]):
+        result = subprocess.run(command, capture_output=True, text=True)
+        if result.returncode:
+            sys.exit(f"BUILD FAILED\n{result.stdout}{result.stderr}")
+
+
+def run(check, extra):
+    command = [part.format(build=BUILD, python=PYTHON) for part in check["command"]] + extra
+    try:
+        result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
+                                timeout=check.get("timeout_s", 120),
+                                env={**os.environ, "OPENBLAS_NUM_THREADS": "1"})
+    except subprocess.TimeoutExpired:
+        return {}, "stopped: took too long"
+    values = {}
+    for line in result.stdout.splitlines():
+        kind, _, rest = line.partition(" ")
+        name, _, value = rest.partition(" ")
+        if kind == "METRIC":
+            values[name] = float(value)
+        elif kind == "TEXT":
+            values[name] = value
+    problem = f"exit code {result.returncode}: {result.stderr.strip()[-300:]}" if result.returncode else ""
+    return values, problem
+
+
+def within(value, limit):
+    if value is None:
+        return False
+    if "equals" in limit:
+        return value == limit["equals"]
+    return (isinstance(value, float) and math.isfinite(value)
+            and limit.get("min", -math.inf) <= value <= limit.get("max", math.inf))
+
+
+def limit_text(limit):
+    if "equals" in limit:
+        return f"= {limit['equals']}"
+    if "min" in limit and "max" in limit:
+        return f"{limit['min']} to {limit['max']}"
+    return f"at most {limit['max']}" if "max" in limit else f"at least {limit['min']}"
+
+
+def judge(check, extra=()):
+    values, problem = run(check, list(extra))
+    rows = [{"metric": name, "value": values.get(name), "limit": limit_text(limit),
+             "why": limit["why"], "passed": within(values.get(name), limit)}
+            for name, limit in check["expect"].items()]
+    rows += [{"metric": name, "value": values[name], "limit": "none set",
+              "why": "Every printed number needs a limit", "passed": False}
+             for name in values.keys() - check["expect"].keys()]
+    if problem:
+        rows.append({"metric": "exit", "value": problem, "limit": "= clean exit",
+                     "why": "A crash is never a pass", "passed": False})
+    return rows
+
+
+def evaluate(check):
+    started = time.monotonic()
+    rows = judge(check)
+    faults = []
+    for fault in check.get("fault", []):
+        failed = {row["metric"] for row in judge(check, fault["args"]) if not row["passed"]}
+        faults.append({"mistake": " ".join(fault["args"]), "must_fail": fault["must_fail"],
+                       "failed": sorted(failed), "passed": set(fault["must_fail"]) <= failed})
+    return {"id": check["id"], "proves": check["proves"], "rows": rows,
+            "faults": faults, "seconds": round(time.monotonic() - started, 1),
+            "passed": all(item["passed"] for item in rows + faults)}
+
+
+def evaluate_physics(test, built_through_point):
+    problems = test.problems_with_the_test()
+    waiting = test.point > built_through_point
+    if not waiting:
+        answers = ask([sys.executable, ROOT / "motor_sim.py"], test)
+        problems += [f"simulation wrong or silent on {name}: {show(answers.get(name))}" for name in test.failures(answers)]
+    return {"test": test, "problems": problems, "state": "FAIL" if problems else "WAITING" if waiting else "PASS"}
+
+
+def print_physics(results):
+    print("\nPhysics tests")
+    for point in sorted({result["test"].point for result in results}):
+        group = [result for result in results if result["test"].point == point]
+        counts = ", ".join(f"{sum(r['state'] == state for r in group)} {state.lower()}"
+                           for state in ("PASS", "FAIL", "WAITING") if any(r["state"] == state for r in group))
+        print(f"   point {point:2}: {counts}")
+    for result in results:
+        for problem in result["problems"]:
+            print(f"   BAD {result['test'].id}: {problem}")
+
+
+def physics_markdown(results):
+    lines = ["# Physics tests", "", "Waiting means that the test is proven but the simulation code for that point does not exist yet or is not approved yet.", ""]
+    for point in sorted({result["test"].point for result in results}):
+        lines += [f"## Point {point}", "", "| Test | What it proves | Exact answer | Allowed error | Mistakes it must catch | Second method | Source | State |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for result in results:
+            test = result["test"]
+            if test.point == point:
+                lines.append("| " + " | ".join([
+                    test.id, test.proves, "<br>".join(f"{k} = {show(float(v))}" for k, v in test.exact.items()),
+                    "<br>".join(test.tolerance[k].text() for k in test.exact), "<br>".join(test.mistakes),
+                    "agrees" if test.second_method else "none", test.source, result["state"].lower()]) + " |")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def show(value):
+    return "missing" if value is None else f"{value:.4g}" if isinstance(value, float) else str(value)
+
+
+def print_report(results):
+    for result in results:
+        print(f"\n{'PASS' if result['passed'] else 'FAIL'}  {result['id']}  ({result['seconds']} s)")
+        print(f"      {result['proves']}")
+        for row in result["rows"]:
+            print(f"   {'ok ' if row['passed'] else 'BAD'} {row['metric']} = {show(row['value'])}  [{row['limit']}]")
+        for fault in result["faults"]:
+            print(f"   {'ok ' if fault['passed'] else 'BAD'} deliberate mistake "
+                  f"{'caught' if fault['passed'] else 'NOT CAUGHT'}: {fault['mistake']}")
+
+
+def report_markdown(results):
+    lines = ["# Check results", ""]
+    for result in results:
+        lines += [f"## {'PASS' if result['passed'] else 'FAIL'}: {result['id']}", "", result["proves"] + ".", "",
+                  "| Measured | Value | Limit | Why this limit | Result |", "|---|---|---|---|---|"]
+        lines += [f"| {row['metric']} | {show(row['value'])} | {row['limit']} | {row['why']} | "
+                  f"{'pass' if row['passed'] else '**FAIL**'} |" for row in result["rows"]]
+        if result["faults"]:
+            lines += ["", "| Deliberate mistake | Noticed by | Result |", "|---|---|---|"]
+            lines += [f"| {fault['mistake']} | {', '.join(fault['failed']) or 'nothing'} | "
+                      f"{'caught' if fault['passed'] else '**NOT CAUGHT**'} |" for fault in result["faults"]]
+        lines.append("")
+    return "\n".join(lines)
+
+
+def main():
+    settings = tomllib.loads((ROOT / "checks/checks.toml").read_text())
+    build()
+    with ThreadPoolExecutor(WORKERS) as pool:
+        results = list(pool.map(evaluate, settings["check"]))
+        physics = list(pool.map(lambda test: evaluate_physics(test, settings["built_through_point"]), all_tests()))
+    print_report(results)
+    print_physics(physics)
+    (BUILD / "checks.md").write_text(report_markdown(results))
+    (BUILD / "physics-tests.md").write_text(physics_markdown(physics))
+    failed = [r["id"] for r in results if not r["passed"]] + [r["test"].id for r in physics if r["state"] == "FAIL"]
+    waiting = sum(r["state"] == "WAITING" for r in physics)
+    print(f"\n{len(results) + len(physics) - len(failed) - waiting} passed, {len(failed)} failed, "
+          f"{waiting} waiting for simulation code" + (f"\nFailed: {', '.join(failed)}" if failed else ""))
+    return 1 if failed else 0
+
+
+sys.exit(main())

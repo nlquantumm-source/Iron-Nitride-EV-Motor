@@ -1,0 +1,797 @@
+{
+  "title": "Magnet data for the Fe16N2 EV motor study",
+  "date": "2026-12-26",
+  "conventions": "SI units. H is negative in the second quadrant. null means missing: never fill it with a value from another magnet.",
+  "magnets": {
+    "NdFeB_N30UH": {
+      "name": "NdFeB N30UH",
+      "role": "Reference magnet (2011/2012 Nissan Leaf model)",
+      "sample": "Commercial grade, Motor-CAD library",
+      "use_warning": null,
+      "temperature_table": {
+        "columns": [
+          "T_K",
+          "Br_T",
+          "Hci_kA_per_m"
+        ],
+        "rows": [
+          [
+            300,
+            1.12,
+            1920
+          ],
+          [
+            375,
+            1.01,
+            1230
+          ],
+          [
+            450,
+            0.91,
+            540
+          ]
+        ],
+        "status": "library data",
+        "source": "Brody et al. 2024 (MnBi trade study) Table I"
+      },
+      "coercivity_normal_HcB": {
+        "value": 850,
+        "unit": "kA/m",
+        "status": "read from figure",
+        "source": "Brody et al. 2024 (MnBi trade study) Fig. 1",
+        "note": "about +/-10"
+      },
+      "demag_curve_BH_room_temperature": {
+        "columns": [
+          "H_kA_per_m",
+          "B_T"
+        ],
+        "points": [
+          [
+            0,
+            1.12
+          ],
+          [
+            -850,
+            0
+          ]
+        ],
+        "status": "read from figure",
+        "source": "Brody et al. 2024 (MnBi trade study) Fig. 1"
+      },
+      "curve_shape": "straight in the second quadrant at 300 K",
+      "energy_product_max": {
+        "value": null,
+        "unit": "kJ/m3",
+        "status": "missing",
+        "source": null,
+        "note": "Not given in the three papers"
+      },
+      "coercivity_temperature_coefficient": {
+        "value": null,
+        "unit": "kA/m/K",
+        "status": "missing",
+        "source": null,
+        "note": "Use the temperature table"
+      },
+      "saturation_polarization": {
+        "value": 1.61,
+        "unit": "T",
+        "status": "literature",
+        "source": "Dirba & Ormerod 2025 (MagNews) Table 1",
+        "note": "Nd2Fe14B phase, not the N30UH grade"
+      },
+      "anisotropy_field": {
+        "value": 6048,
+        "unit": "kA/m",
+        "status": "literature",
+        "source": "Dirba & Ormerod 2025 (MagNews) Table 1",
+        "note": "76 kOe, Nd2Fe14B phase"
+      },
+      "curie_temperature": {
+        "value": 315,
+        "unit": "degC",
+        "status": "literature",
+        "source": "Dirba & Ormerod 2025 (MagNews) Table 1",
+        "note": "Nd2Fe14B phase"
+      },
+      "temperature_limit": {
+        "value": 180,
+        "unit": "degC",
+        "status": "stated",
+        "source": "Brody et al. 2024 (MnBi trade study) p. 6011",
+        "note": "PM temperature in traction use is usually limited to about 100 degC"
+      },
+      "density": {
+        "value": 7500,
+        "unit": "kg/m3",
+        "status": "stated",
+        "source": "Brody et al. 2024 (MnBi trade study) p. 6017",
+        "note": null
+      },
+      "electrical_resistivity": {
+        "value": 1.55,
+        "unit": "uOhm m",
+        "status": "stated",
+        "source": "Brody et al. 2024 (MnBi trade study) p. 6011",
+        "note": null
+      },
+      "price": {
+        "value": 70,
+        "unit": "USD/kg",
+        "status": "estimate",
+        "source": "Brody et al. 2024 (MnBi trade study) p. 6011",
+        "note": null
+      }
+    },
+    "MnBi": {
+      "name": "MnBi",
+      "role": "Magnet of the source study",
+      "sample": "Small sample, vibrating sample magnetometer, Iowa State University",
+      "use_warning": "Measured only down to 27 degC; low-temperature data in the paper are extrapolated.",
+      "temperature_table": {
+        "columns": [
+          "T_K",
+          "Br_T",
+          "Hci_kA_per_m"
+        ],
+        "rows": [
+          [
+            300,
+            0.61,
+            510
+          ],
+          [
+            375,
+            0.55,
+            1110
+          ],
+          [
+            450,
+            0.53,
+            1660
+          ]
+        ],
+        "status": "measured",
+        "source": "Brody et al. 2024 (MnBi trade study) Table I"
+      },
+      "coercivity_normal_HcB": {
+        "value": 445,
+        "unit": "kA/m",
+        "status": "read from figure",
+        "source": "Brody et al. 2024 (MnBi trade study) Fig. 1",
+        "note": "about +/-10"
+      },
+      "demag_curve_BH_room_temperature": {
+        "columns": [
+          "H_kA_per_m",
+          "B_T"
+        ],
+        "points": [
+          [
+            0,
+            0.61
+          ],
+          [
+            -445,
+            0
+          ]
+        ],
+        "status": "read from figure",
+        "source": "Brody et al. 2024 (MnBi trade study) Fig. 1"
+      },
+      "curve_shape": "close to straight at 300 K",
+      "energy_product_max": {
+        "value": null,
+        "unit": "kJ/m3",
+        "status": "missing",
+        "source": null,
+        "note": "Not stated; about 70 kJ/m3 (8.9 MGOe) if the curve is straight with recoil permeability 1.05"
+      },
+      "coercivity_temperature_coefficient": {
+        "value": 8.0,
+        "unit": "kA/m/K",
+        "status": "calculated",
+        "source": "Brody et al. 2024 (MnBi trade study) Table I",
+        "note": "300 to 375 K, coercivity RISES with temperature"
+      },
+      "saturation_polarization": {
+        "value": null,
+        "unit": "T",
+        "status": "missing",
+        "source": null,
+        "note": "Not given in the three papers"
+      },
+      "anisotropy_field": {
+        "value": null,
+        "unit": "kA/m",
+        "status": "missing",
+        "source": null,
+        "note": "Not given in the three papers"
+      },
+      "curie_temperature": {
+        "value": null,
+        "unit": "degC",
+        "status": "missing",
+        "source": null,
+        "note": "Not given in the three papers"
+      },
+      "temperature_limit": {
+        "value": null,
+        "unit": "degC",
+        "status": "missing",
+        "source": null,
+        "note": "Not given in the three papers"
+      },
+      "density": {
+        "value": 9000,
+        "unit": "kg/m3",
+        "status": "estimate",
+        "source": "Brody et al. 2024 (MnBi trade study) p. 6017",
+        "note": null
+      },
+      "electrical_resistivity": {
+        "value": 6.85,
+        "unit": "uOhm m",
+        "status": "stated",
+        "source": "Brody et al. 2024 (MnBi trade study) p. 6011",
+        "note": "20 degC; 7.27 at 200 degC"
+      },
+      "price": {
+        "value": 11,
+        "unit": "USD/kg",
+        "status": "estimate",
+        "source": "Brody et al. 2024 (MnBi trade study) p. 6011",
+        "note": null
+      }
+    },
+    "Fe16N2_baseline_Niron_estimate": {
+      "name": "Fe16N2 baseline: estimated Niron magnet",
+      "role": "Baseline case",
+      "sample": "Commercial prototype; only Br and BHmax were disclosed",
+      "use_warning": "The curve is the review authors' estimate from two numbers, not a measurement.",
+      "temperature_table": {
+        "columns": [
+          "T_K",
+          "Br_T",
+          "Hci_kA_per_m"
+        ],
+        "rows": [
+          [
+            300,
+            1.0,
+            null
+          ]
+        ],
+        "status": "disclosed Br; intrinsic coercivity not given",
+        "source": "Dirba & Ormerod 2025 (MagNews) p. 28"
+      },
+      "coercivity_normal_HcB": {
+        "value": 213,
+        "unit": "kA/m",
+        "status": "read from an estimated curve",
+        "source": "Dirba & Ormerod 2025 (MagNews) Fig. 9",
+        "note": "2.68 kOe"
+      },
+      "demag_curve_BH_room_temperature": {
+        "columns": [
+          "H_kA_per_m",
+          "B_T"
+        ],
+        "points": [
+          [
+            0,
+            1.0
+          ],
+          [
+            -26,
+            0.925
+          ],
+          [
+            -59,
+            0.825
+          ],
+          [
+            -93,
+            0.725
+          ],
+          [
+            -123,
+            0.625
+          ],
+          [
+            -143,
+            0.55
+          ],
+          [
+            -190,
+            0.325
+          ],
+          [
+            -206,
+            0.2
+          ],
+          [
+            -210,
+            0.1
+          ],
+          [
+            -213,
+            0
+          ]
+        ],
+        "status": "read from an estimated curve",
+        "source": "Dirba & Ormerod 2025 (MagNews) Fig. 9; the point -143, 0.55 is printed as the BHmax point"
+      },
+      "curve_shape": "bent; slope near Br is about 2.5 times that of air",
+      "energy_product_max": {
+        "value": 79.6,
+        "unit": "kJ/m3",
+        "status": "disclosed",
+        "source": "Dirba & Ormerod 2025 (MagNews) p. 28",
+        "note": "10 MGOe"
+      },
+      "coercivity_temperature_coefficient": {
+        "value": null,
+        "unit": "kA/m/K",
+        "status": "missing",
+        "source": null,
+        "note": "Not given in the three papers"
+      },
+      "saturation_polarization": {
+        "value": 2.39,
+        "unit": "T",
+        "status": "literature",
+        "source": "Dirba & Ormerod 2025 (MagNews) Table 1",
+        "note": "Disputed: Wang 2020 reports up to 2.9 T"
+      },
+      "anisotropy_field": {
+        "value": 796,
+        "unit": "kA/m",
+        "status": "literature",
+        "source": "Dirba & Ormerod 2025 (MagNews) Table 1",
+        "note": "10 kOe. Disputed: Wang 2020 Table 1 gives 18 kOe (1432 kA/m)"
+      },
+      "curie_temperature": {
+        "value": [
+          361,
+          540
+        ],
+        "unit": "degC",
+        "status": "literature range",
+        "source": "Dirba & Ormerod 2025 (MagNews) Table 1",
+        "note": "Uncertain because the phase decomposes first. Wang 2020 estimates 653 K (380 degC) for foils"
+      },
+      "temperature_limit": {
+        "value": 200,
+        "unit": "degC",
+        "status": "decomposition onset, not an operating limit",
+        "source": "Dirba & Ormerod 2025 (MagNews) pp. 26-27",
+        "note": "Decomposes below 200 degC in inert gas; oxidizes in air from about 160 degC; Wang 2020 suggests use below 150 degC"
+      },
+      "density": {
+        "value": 7447,
+        "unit": "kg/m3",
+        "status": "calculated upper bound",
+        "source": "Wang 2020 (JMMM 497, 165962) lattice a=5.72, c=6.28 angstrom, p. 3",
+        "note": "Perfect crystal; a real magnet with pores or binder is lighter. Measured on other samples: sintered bulk 6060-6120 kg/m3, about 82% dense (Saito et al. 2024 (Metals 14, 734) Table 3, https://doi.org/10.3390/met14060734)"
+      },
+      "electrical_resistivity": {
+        "value": 0.3,
+        "unit": "uOhm m",
+        "status": "measured on a different sample",
+        "source": "Sugita et al. 1996 (J. Appl. Phys. 79, 5576), abstract, https://doi.org/10.1063/1.362246",
+        "note": "About 30 uOhm cm, single-crystal thin film, room temperature. Not a bulk magnet; pores or binder would change it."
+      },
+      "price": {
+        "value": null,
+        "unit": "USD/kg",
+        "status": "missing",
+        "source": null,
+        "note": "No published price found, Dec 2026"
+      }
+    },
+    "Fe16N2_conservative_nanoparticle": {
+      "name": "Fe16N2 conservative: isotropic nanoparticle samples",
+      "role": "Conservative case",
+      "sample": "Lab-scale isotropic nanoparticles",
+      "use_warning": "Ranges cover different samples. Do not combine the top of one range with the top of another.",
+      "temperature_table": {
+        "columns": [
+          "T_K",
+          "Br_T",
+          "Hci_kA_per_m"
+        ],
+        "rows": [
+          [
+            300,
+            [
+              0.5,
+              0.6
+            ],
+            [
+              175,
+              267
+            ]
+          ]
+        ],
+        "status": "measured range, 2.2 to 3.35 kOe",
+        "source": "Dirba & Ormerod 2025 (MagNews) Table 1 and p. 27"
+      },
+      "coercivity_normal_HcB": {
+        "value": null,
+        "unit": "kA/m",
+        "status": "missing",
+        "source": null,
+        "note": "Not given in the three papers"
+      },
+      "demag_curve_BH_room_temperature": {
+        "columns": [
+          "H_kA_per_m",
+          "B_T"
+        ],
+        "points": null,
+        "status": "missing",
+        "source": null
+      },
+      "curve_shape": "not given as a B-H curve; Fig. 5 shows M-H loops",
+      "energy_product_max": {
+        "value": null,
+        "unit": "kJ/m3",
+        "status": "missing",
+        "source": null,
+        "note": "Not given in the three papers"
+      },
+      "coercivity_temperature_coefficient": {
+        "value": null,
+        "unit": "kA/m/K",
+        "status": "missing",
+        "source": null,
+        "note": "Not given for these samples. Dirba & Ormerod p. 27 say hotter consolidation lowers coercivity, which is a processing effect, not an operating coefficient."
+      },
+      "saturation_polarization": {
+        "value": 2.39,
+        "unit": "T",
+        "status": "literature",
+        "source": "Dirba & Ormerod 2025 (MagNews) Table 1",
+        "note": "Disputed: Wang 2020 reports up to 2.9 T"
+      },
+      "anisotropy_field": {
+        "value": 796,
+        "unit": "kA/m",
+        "status": "literature",
+        "source": "Dirba & Ormerod 2025 (MagNews) Table 1",
+        "note": "10 kOe. Disputed: Wang 2020 Table 1 gives 18 kOe (1432 kA/m)"
+      },
+      "curie_temperature": {
+        "value": [
+          361,
+          540
+        ],
+        "unit": "degC",
+        "status": "literature range",
+        "source": "Dirba & Ormerod 2025 (MagNews) Table 1",
+        "note": "Uncertain because the phase decomposes first. Wang 2020 estimates 653 K (380 degC) for foils"
+      },
+      "temperature_limit": {
+        "value": 200,
+        "unit": "degC",
+        "status": "decomposition onset, not an operating limit",
+        "source": "Dirba & Ormerod 2025 (MagNews) pp. 26-27",
+        "note": "Decomposes below 200 degC in inert gas; oxidizes in air from about 160 degC; Wang 2020 suggests use below 150 degC"
+      },
+      "density": {
+        "value": 7447,
+        "unit": "kg/m3",
+        "status": "calculated upper bound",
+        "source": "Wang 2020 (JMMM 497, 165962) lattice a=5.72, c=6.28 angstrom, p. 3",
+        "note": "Perfect crystal; a real magnet with pores or binder is lighter. Measured on other samples: sintered bulk 6060-6120 kg/m3, about 82% dense (Saito et al. 2024 (Metals 14, 734) Table 3, https://doi.org/10.3390/met14060734)"
+      },
+      "electrical_resistivity": {
+        "value": 0.3,
+        "unit": "uOhm m",
+        "status": "measured on a different sample",
+        "source": "Sugita et al. 1996 (J. Appl. Phys. 79, 5576), abstract, https://doi.org/10.1063/1.362246",
+        "note": "About 30 uOhm cm, single-crystal thin film, room temperature. Not a bulk magnet; pores or binder would change it."
+      },
+      "price": {
+        "value": null,
+        "unit": "USD/kg",
+        "status": "missing",
+        "source": null,
+        "note": "No published price found, Dec 2026"
+      }
+    },
+    "Fe16N2_optimistic_foil": {
+      "name": "Fe16N2 optimistic: ion-implanted foil",
+      "role": "Optimistic case",
+      "sample": "Free-standing foil, 500 nm thick",
+      "use_warning": "A 500 nm foil, about 35% Fe16N2 by volume with iron as the rest, is not a motor magnet.",
+      "temperature_table": {
+        "columns": [
+          "T_K",
+          "Br_T",
+          "Hci_kA_per_m"
+        ],
+        "rows": [
+          [
+            300,
+            1.96,
+            152
+          ]
+        ],
+        "status": "coercivity stated (1910 Oe); Br read from the measured loop, about +/-0.03 T. Stated remanent magnetization 216 emu/g",
+        "source": "Jiang et al. 2016 (Sci. Rep. 6, 25436) Fig. 1a"
+      },
+      "coercivity_normal_HcB": {
+        "value": 146,
+        "unit": "kA/m",
+        "status": "read from measured loop",
+        "source": "Jiang et al. 2016 (Sci. Rep. 6, 25436) Fig. 1a",
+        "note": "about +/-5"
+      },
+      "demag_curve_BH_room_temperature": {
+        "columns": [
+          "H_kA_per_m",
+          "B_T"
+        ],
+        "points": [
+          [
+            0,
+            1.96
+          ],
+          [
+            -8.0,
+            1.61
+          ],
+          [
+            -15.9,
+            1.5
+          ],
+          [
+            -23.9,
+            1.46
+          ],
+          [
+            -31.8,
+            1.45
+          ],
+          [
+            -39.8,
+            1.39
+          ],
+          [
+            -47.7,
+            1.43
+          ],
+          [
+            -55.7,
+            1.35
+          ],
+          [
+            -63.7,
+            1.31
+          ],
+          [
+            -71.6,
+            1.23
+          ],
+          [
+            -79.6,
+            1.16
+          ],
+          [
+            -87.5,
+            1.08
+          ],
+          [
+            -95.5,
+            1.0
+          ],
+          [
+            -103.5,
+            0.9
+          ],
+          [
+            -111.4,
+            0.73
+          ],
+          [
+            -119.4,
+            0.6
+          ],
+          [
+            -127.3,
+            0.46
+          ],
+          [
+            -135.3,
+            0.25
+          ],
+          [
+            -143.2,
+            0.06
+          ],
+          [
+            -146.2,
+            0
+          ]
+        ],
+        "status": "read from the measured in-plane M-H loop, B = H + 4piM; paper mentions no correction for sample shape",
+        "source": "Jiang et al. 2016 (Sci. Rep. 6, 25436) Fig. 1a"
+      },
+      "curve_shape": "B falls from 1.96 to about 1.50 T within the first 16 kA/m, then bends down to zero near 146 kA/m",
+      "energy_product_max": {
+        "value": 159,
+        "unit": "kJ/m3",
+        "status": "stated, but not reproduced by the measured loop",
+        "source": "Jiang et al. 2016 (Sci. Rep. 6, 25436) Fig. 1b; Wang 2020 p. 4",
+        "note": "Stated 20 MGOe (159 kJ/m3). The Fig. 1a loop gives about 12 MGOe (95 kJ/m3). Fig. 1b implies positive B at fields up to about 2600 Oe, beyond the stated 1910 Oe coercivity."
+      },
+      "coercivity_temperature_coefficient": {
+        "value": null,
+        "unit": "kA/m/K",
+        "status": "missing",
+        "source": null,
+        "note": "Wang gives about 0.4 Oe/K (0.03 kA/m/K) for a DIFFERENT, nitrided foil with 1.1 kOe coercivity"
+      },
+      "saturation_polarization": {
+        "value": 2.39,
+        "unit": "T",
+        "status": "literature",
+        "source": "Dirba & Ormerod 2025 (MagNews) Table 1",
+        "note": "Disputed: Wang 2020 reports up to 2.9 T"
+      },
+      "anisotropy_field": {
+        "value": 796,
+        "unit": "kA/m",
+        "status": "literature",
+        "source": "Dirba & Ormerod 2025 (MagNews) Table 1",
+        "note": "10 kOe. Disputed: Wang 2020 Table 1 gives 18 kOe (1432 kA/m)"
+      },
+      "curie_temperature": {
+        "value": [
+          361,
+          540
+        ],
+        "unit": "degC",
+        "status": "literature range",
+        "source": "Dirba & Ormerod 2025 (MagNews) Table 1",
+        "note": "Uncertain because the phase decomposes first. Wang 2020 estimates 653 K (380 degC) for foils"
+      },
+      "temperature_limit": {
+        "value": 200,
+        "unit": "degC",
+        "status": "decomposition onset, not an operating limit",
+        "source": "Dirba & Ormerod 2025 (MagNews) pp. 26-27",
+        "note": "Decomposes below 200 degC in inert gas; oxidizes in air from about 160 degC; Wang 2020 suggests use below 150 degC"
+      },
+      "density": {
+        "value": 7447,
+        "unit": "kg/m3",
+        "status": "calculated upper bound",
+        "source": "Wang 2020 (JMMM 497, 165962) lattice a=5.72, c=6.28 angstrom, p. 3",
+        "note": "Perfect crystal; a real magnet with pores or binder is lighter. Measured on other samples: sintered bulk 6060-6120 kg/m3, about 82% dense (Saito et al. 2024 (Metals 14, 734) Table 3, https://doi.org/10.3390/met14060734)"
+      },
+      "electrical_resistivity": {
+        "value": 0.3,
+        "unit": "uOhm m",
+        "status": "measured on a different sample",
+        "source": "Sugita et al. 1996 (J. Appl. Phys. 79, 5576), abstract, https://doi.org/10.1063/1.362246",
+        "note": "About 30 uOhm cm, single-crystal thin film, room temperature. Not a bulk magnet; pores or binder would change it."
+      },
+      "price": {
+        "value": null,
+        "unit": "USD/kg",
+        "status": "missing",
+        "source": null,
+        "note": "No published price found, Dec 2026"
+      }
+    },
+    "Fe16N2_measured_bulk_SPS": {
+      "name": "Fe16N2 measured bulk: spark plasma sintered",
+      "role": "Measured reference, not a design case",
+      "sample": "Isotropic bulk compact, sintered at 548 K and 60 MPa",
+      "use_warning": "Weak laboratory magnet. Published to show what has actually been measured on bulk; not representative of the Niron magnet.",
+      "temperature_table": {
+        "columns": [
+          "T_K",
+          "Br_T",
+          "Hci_kA_per_m"
+        ],
+        "rows": [
+          [
+            300,
+            0.71,
+            86.5
+          ]
+        ],
+        "status": "coercivity measured; Br converted from measured remanent magnetization 96.5 Am2/kg and measured density 5890 kg/m3",
+        "source": "Grigoras et al. 2025 (Crystals 15, 969) Tables 1 and 2"
+      },
+      "coercivity_normal_HcB": {
+        "value": null,
+        "unit": "kA/m",
+        "status": "missing",
+        "source": null,
+        "note": "Not found in the article text"
+      },
+      "demag_curve_BH_room_temperature": {
+        "columns": [
+          "H_kA_per_m",
+          "B_T"
+        ],
+        "points": null,
+        "status": "published in Supplementary Fig. S2, not yet retrieved",
+        "source": "Grigoras et al. 2025 (Crystals 15, 969), https://doi.org/10.3390/cryst15110969"
+      },
+      "curve_shape": "M-H loop in Fig. 3; B-H curves only in Supplementary Figs. S2 and S3, a separate file not yet retrieved",
+      "energy_product_max": {
+        "value": 15.71,
+        "unit": "kJ/m3",
+        "status": "measured",
+        "source": "Grigoras et al. 2025 (Crystals 15, 969) Table 2",
+        "note": "About 2 MGOe"
+      },
+      "coercivity_temperature_coefficient": {
+        "value": null,
+        "unit": "kA/m/K",
+        "status": "missing",
+        "source": null,
+        "note": "Not found in the article text"
+      },
+      "saturation_polarization": {
+        "value": 2.39,
+        "unit": "T",
+        "status": "literature",
+        "source": "Dirba & Ormerod 2025 (MagNews) Table 1",
+        "note": "Disputed: Wang 2020 reports up to 2.9 T"
+      },
+      "anisotropy_field": {
+        "value": 796,
+        "unit": "kA/m",
+        "status": "literature",
+        "source": "Dirba & Ormerod 2025 (MagNews) Table 1",
+        "note": "10 kOe. Disputed: Wang 2020 Table 1 gives 18 kOe (1432 kA/m)"
+      },
+      "curie_temperature": {
+        "value": [
+          361,
+          540
+        ],
+        "unit": "degC",
+        "status": "literature range",
+        "source": "Dirba & Ormerod 2025 (MagNews) Table 1",
+        "note": "Uncertain because the phase decomposes first. Wang 2020 estimates 653 K (380 degC) for foils"
+      },
+      "temperature_limit": {
+        "value": 200,
+        "unit": "degC",
+        "status": "decomposition onset, not an operating limit",
+        "source": "Dirba & Ormerod 2025 (MagNews) pp. 26-27",
+        "note": "Decomposes below 200 degC in inert gas; oxidizes in air from about 160 degC; Wang 2020 suggests use below 150 degC"
+      },
+      "density": {
+        "value": 5890,
+        "unit": "kg/m3",
+        "status": "measured",
+        "source": "Grigoras et al. 2025 (Crystals 15, 969) Table 1",
+        "note": "548 K, 60 MPa. Range over all samples 5210-6360"
+      },
+      "electrical_resistivity": {
+        "value": 0.3,
+        "unit": "uOhm m",
+        "status": "measured on a different sample",
+        "source": "Sugita et al. 1996 (J. Appl. Phys. 79, 5576), abstract, https://doi.org/10.1063/1.362246",
+        "note": "About 30 uOhm cm, single-crystal thin film, room temperature. Not a bulk magnet; pores or binder would change it."
+      },
+      "price": {
+        "value": null,
+        "unit": "USD/kg",
+        "status": "missing",
+        "source": null,
+        "note": "No published price found, Dec 2026"
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+ "about": "Fig. 4.6 of the thesis: torque limits of the two NdFeB motors at 400 V, used by sim/temperature.py. L95 has the same cross-section as L75.",
+ "L75": {
+  "stack_length": {
+   "value": 75,
+   "unit": "mm",
+   "how": "printed",
+   "source": "Table 4.8"
+  },
+  "peak_current": {
+   "value": 717,
+   "unit": "A",
+   "how": "printed",
+   "source": "Table 4.8"
+  },
+  "copper_mass": {
+   "value": 3.45,
+   "unit": "kg",
+   "how": "printed",
+   "source": "Table 7.3"
+  },
+  "torque_limit": {
+   "points": [
+    [5558, 304.3],
+    [10374, 162.3],
+    [10883, 152.2],
+    [11179, 147.1],
+    [11490, 142.0],
+    [11787, 137.0],
+    [12182, 131.9],
+    [12493, 126.8],
+    [12903, 121.7],
+    [13397, 116.7],
+    [13905, 111.6],
+    [14414, 106.5],
+    [15007, 101.4]
+   ],
+   "unit": ["rpm", "Nm"],
+   "how": "measured",
+   "error": 1.0,
+   "source": "Fig. 4.6, 400 V: corners of the stairs, each on its printed level"
+  }
+ },
+ "L95": {
+  "stack_length": {
+   "value": 95,
+   "unit": "mm",
+   "how": "printed",
+   "source": "p. 45"
+  },
+  "peak_current": {
+   "value": 572,
+   "unit": "A",
+   "how": "printed",
+   "source": "p. 45"
+  },
+  "copper_mass": {
+   "value": 3.82,
+   "unit": "kg",
+   "how": "printed",
+   "source": "Table 4.7"
+  },
+  "torque_limit": {
+   "points": [
+    [4541, 309.4],
+    [8072, 197.8],
+    [8665, 182.6],
+    [9371, 167.4],
+    [9682, 162.3],
+    [9979, 157.2],
+    [10290, 152.2],
+    [10586, 147.1],
+    [10883, 142.0],
+    [11179, 137.0],
+    [11589, 131.9],
+    [11984, 126.8],
+    [12394, 121.7],
+    [12888, 116.7],
+    [13397, 111.6],
+    [13905, 106.5],
+    [14513, 101.4],
+    [15120, 96.4]
+   ],
+   "unit": ["rpm", "Nm"],
+   "how": "measured",
+   "error": 1.0,
+   "source": "Fig. 4.6, 400 V: corners of the stairs, each on its printed level"
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "about": "Inferred, not printed: magnet temperature behind the thesis's NdFeB torque limits. Written by sim/temperature.py. Ranges hold 95 %.",
+ "remanence": 1.199453455596387,
+ "deviation": 0.029345755314856913,
+ "remanence_range": [
+  1.1419357751792674,
+  1.2569711360135065
+ ],
+ "temperature": 89.38486735716972,
+ "temperature_range": [
+  53.669119991424495,
+  126.77401519636695
+ ],
+ "errors": {
+  "airgap": 0.1652144891125561,
+  "slot_width": 0.26881242742337397,
+  "slot_opening": -0.15850087418052458,
+  "slot_depth": 0.06170793133157115,
+  "back_iron": -0.002299084953198351,
+  "ribs": 1.1316685503309931,
+  "bridges": 0.8391701221895175,
+  "thickness": -0.748880471203059,
+  "magnet_length": -0.5833678161157522,
+  "corners": -0.18408010309994535,
+  "half_angle": 0.22789509763729712,
+  "speed": 0.01553663814182216
+ },
+ "excess": 1.0,
+ "largest_point_miss_share": 0.006634922476142613,
+ "checks": {
+  "first motor only": {
+   "temperature": 97.6873408937292,
+   "temperature_range": [
+    59.870582228527134,
+    136.55178964936553
+   ],
+   "remanence": 1.1865846216147198,
+   "excess": 1.0,
+   "largest_point_miss_share": 0.004735305638321918
+  },
+  "second motor only": {
+   "temperature": 93.53875010957324,
+   "temperature_range": [
+    56.47246162386138,
+    131.95469282577272
+   ],
+   "remanence": 1.1930149373301615,
+   "excess": 1.0,
+   "largest_point_miss_share": 0.0053819739801048705
+  },
+  "torque curves only": {
+   "temperature": 145.50797704068393,
+   "temperature_range": [
+    89.83565184341158,
+    180.0
+   ],
+   "remanence": 1.1113369708335497,
+   "excess": 1.0,
+   "largest_point_miss_share": 0.006140275426267383
+  },
+  "coils one slot shorter": {
+   "temperature": 77.5569471353255,
+   "temperature_range": [
+    40.92525517428933,
+    115.98709909804573
+   ],
+   "remanence": 1.218031037226713,
+   "excess": 1.0,
+   "largest_point_miss_share": 0.006179487115479665
+  }
+ }
+}

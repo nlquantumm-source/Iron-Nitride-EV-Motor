@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.28)
+project(fe16n2_motor_sim CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+find_package(MFEM REQUIRED)
+
+function(add_program name source)
+  add_executable(${name} ${source})
+  target_include_directories(${name} SYSTEM PRIVATE ${MFEM_INCLUDE_DIRS})
+  target_link_libraries(${name} PRIVATE ${MFEM_LIBRARIES})
+  target_compile_options(${name} PRIVATE -Wall -Wextra -Wshadow -Wconversion -Werror)
+endfunction()
+
+add_program(check_toolchain checks/toolchain/toolchain.cpp)
+add_program(field_solver solver/field_solver.cpp)
+add_program(plate_solver solver/plate_solver.cpp)
